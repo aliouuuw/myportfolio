@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/home/Home.astro"
+        ],
+        "createdAt": "2026-11-26T17:21:17.927Z",
+        "reason": "agent decided: the .peek img has no src on purpose; it stays at opacity 0 and initPeek in src/scripts/home.ts sets src on row hover before it shows"
+      }
+    ]
+  }
+}
