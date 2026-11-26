@@ -112,6 +112,75 @@ function initPointerLight(): void {
   });
 }
 
+/* ---------- Work rows: a capture of the product follows the pointer (the still, then its scroll video) ---------- */
+
+function initPeek(): void {
+  const list = document.querySelector<HTMLElement>(".sites");
+  const peek = document.querySelector<HTMLElement>(".peek");
+  const img = peek?.querySelector("img");
+  const video = peek?.querySelector("video");
+  if (!list || !peek || !img || !video) return;
+  let on: HTMLLIElement | null = null;
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+  const place = () => (peek.style.transform = `translate3d(${x}px, ${y}px, 0)`);
+  /* x follows the pointer; y sits just above the hovered row (below it near the top), so the row's own text stays readable. */
+  const aim = (e: PointerEvent) => {
+    if (!on) return;
+    const w = peek.offsetWidth, h = peek.offsetHeight, row = on.getBoundingClientRect(), gap = 10;
+    tx = Math.min(Math.max(e.clientX - w * 0.35, 16), innerWidth - w - 16);
+    ty = row.top - h - gap >= 16 ? row.top - h - gap : row.bottom + gap;
+  };
+  const tick = () => {
+    x += (tx - x) * 0.2;
+    y += (ty - y) * 0.2;
+    place();
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
+  };
+  const hide = () => {
+    on = null;
+    peek.classList.remove("on");
+    video.classList.remove("on");
+    video.pause();
+  };
+  video.addEventListener("playing", () => on?.dataset.video && video.classList.add("on"));
+
+  list.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse" || getComputedStyle(peek).display === "none") return;
+    const li = (e.target as Element).closest<HTMLLIElement>("li[data-shot]");
+    if (li === on) return;
+    if (!li) return hide();
+    const first = !on;
+    on = li;
+    img.src = li.dataset.shot!;
+    video.classList.remove("on");
+    if (li.dataset.video && !reduce()) {
+      video.src = li.dataset.video;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+      video.removeAttribute("src");
+    }
+    aim(e);
+    if (first || reduce()) {
+      x = tx;
+      y = ty;
+      place();
+    }
+    peek.classList.add("on");
+  });
+  list.addEventListener("pointermove", (e) => {
+    if (!on) return;
+    aim(e);
+    if (reduce()) {
+      x = tx;
+      y = ty;
+      place();
+    } else if (!raf) raf = requestAnimationFrame(tick);
+  });
+  list.addEventListener("pointerleave", hide);
+  addEventListener("scroll", () => on && hide(), { passive: true });
+}
+
 /* ---------- Segmented controls: the thumb slides to the pressed option (an animated clip, no layout) ---------- */
 
 function placeThumbs(): void {
@@ -384,6 +453,7 @@ export function initHome(): void {
   initName();
   initCopy();
   initPointerLight();
+  initPeek();
 
   // The name settles once on first load; later visits to Work do not replay it.
   document.querySelector(".name")?.addEventListener("animationend", () => root.classList.add("settled"), { once: true });

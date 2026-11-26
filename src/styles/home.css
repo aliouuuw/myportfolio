@@ -229,6 +229,23 @@ a.site:hover .site-host { color: var(--accent); }
 .site-meta { display: grid; gap: 2px; }
 .site-meta .how { color: var(--grey-2); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .site-side { justify-self: end; display: inline-flex; align-items: center; gap: 16px; }
+/* Row media. Touch and narrow screens: the still sits in the row. Pointer screens: one floating peek follows the cursor. */
+.site-shot { grid-column: 1 / -1; display: block; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: var(--well); box-shadow: 0 0 0 1px var(--card-edge); }
+.site-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.peek { display: none; }
+@media (hover: hover) and (min-width: 861px) {
+  .site-shot { display: none; }
+  .peek {
+    display: block; position: fixed; left: 0; top: 0; z-index: 30; width: clamp(320px, 30vw, 440px); aspect-ratio: 16 / 10;
+    overflow: hidden; border-radius: 10px; pointer-events: none; background: var(--well);
+    box-shadow: 0 0 0 1px var(--card-edge), 0 1px 2px rgba(13, 13, 12, 0.1), 0 10px 24px -14px rgba(13, 13, 12, 0.45);
+    opacity: 0; scale: 0.96; transform-origin: center bottom; transition: opacity 0.18s, scale 0.3s var(--out);
+  }
+  .peek.on { opacity: 1; scale: 1; }
+  .peek img, .peek video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .peek video { opacity: 0; transition: opacity 0.25s; }
+  .peek video.on { opacity: 1; }
+}
 .year { color: var(--grey-2); font-size: 14px; }
 .state { display: inline-flex; align-items: center; gap: 6px; color: var(--grey); font-size: 14px; white-space: nowrap; }
 .state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; }
@@ -388,10 +405,11 @@ a.site:hover .site-host { color: var(--accent); }
 @keyframes focus { from { opacity: 0; filter: blur(10px); } }
 
 @media (max-width: 860px) {
-  .site { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "host" "meta"; row-gap: 6px; }
+  .site { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "host" "meta" "shot"; row-gap: 6px; }
   .site-host { grid-area: host; }
   .site-meta { grid-area: meta; margin-top: 2px; }
   .site .site-side { grid-area: side; justify-self: start; gap: 12px; }
+  .site-shot { grid-area: shot; margin-top: 10px; }
   .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .seg::-webkit-scrollbar { display: none; }
   .seg button { flex: none; }

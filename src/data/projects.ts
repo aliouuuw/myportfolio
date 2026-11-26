@@ -41,6 +41,23 @@ export const selectedWorkOrder: string[] = [
   "odoo-testing-toolkit",
 ];
 
+/**
+ * Row media: `public/media/work/<slug>.webp` (1200x750 capture), plus `<slug>.mp4` (8 s scroll, muted) for "video".
+ * Only rows with a clean capture of the real product. Desktop shows it on hover; touch shows the still in the row.
+ */
+export const workMedia: Record<string, "still" | "video"> = {
+  "dakar-cafe-express": "video",
+  "sama-naffa": "video",
+  "everest-finance": "video",
+  "ortho-international": "video",
+  "mansour-holding": "video",
+  "sunu-justice": "video",
+  "dakar-sport-shop": "still",
+  "les-hirondelles": "still",
+  "bankingbook-analytics": "still",
+  mamebimo: "still",
+};
+
 export const currentProjects: CurrentProject[] = [
   {
     slug: "dakar-cafe-express",

@@ -73,7 +73,7 @@ docs/
 ## Key conventions
 
 - **Home surface**: `Home.astro` + `home.css` + `home.ts`. Work view: short description, every project as one link (domain filter, Selected / Recent / A–Z sort, show more). Background view (`#background`): bio, career/main commit graph drawn on scroll, credentials, writing, contact. Views switch with CSS `:target`; JS adds the checkout transition.
-- **Proof on home**: Rows expose **one public link only**, no previews. Pending `*` URLs show “Not public yet”. Rows keep the id `engagement-<slug>` so old deep links land on them.
+- **Proof on home**: Rows expose **one public link only**. A row may carry a capture of the real product (`workMedia` in `src/data/projects.ts`, files in `public/media/work/<slug>.webp` + optional `.mp4`): a hover peek on desktop, the still inline on touch. Add media only from a clean capture of the live product. Pending `*` URLs show “Not public yet”. Rows keep the id `engagement-<slug>` so old deep links land on them.
 - **Adding a current project**: append to `currentProjects` in `src/data/projects.ts` (bilingual `what` / `whatFr`). An MDX proof with the same slug is hidden from the list.
 - **Journey graph lanes**: hand-placed in `Home.astro` (`lane` map). A new career stint needs one entry there.
 - **Palette**: Zeffet language — canvas `#e6e6e2` / `#121211`, one ink (`#0d0d0c` / `#f1f1ee`), no accent colour. System font stack.

@@ -221,12 +221,13 @@ const contact = [
           </div>
           <ul class="sites" data-more-label={t.more}>
             {rows.map((r, i) => (
-              <li id={`engagement-${r.slug}`} class={r.status} data-domain={r.domain} data-date={r.date} data-name={r.name} data-index={i} data-online={r.url ? "" : undefined} style={`--vt: w-${r.slug}`}>
+              <li id={`engagement-${r.slug}`} class={r.status} data-domain={r.domain} data-date={r.date} data-name={r.name} data-index={i} data-online={r.url ? "" : undefined} data-shot={r.shot} data-video={r.video} style={`--vt: w-${r.slug}`}>
                 {r.url ? (
                   <a class="site" href={r.url} target="_blank" rel="noopener">
                     <span class="site-host">{r.host}<svg class="out" aria-hidden="true"><use href="#i-out"></use></svg></span>
                     <span class="site-meta"><span class="nm">{r.name}</span><span class="how">{r.what}</span></span>
                     <span class="site-side"><span class="year">{r.date.slice(0, 4)}</span><span class={`state ${r.status}`}>{statusText(r.status)}</span></span>
+                    {r.shot && <span class="site-shot" aria-hidden="true"><img src={r.shot} alt="" width="1200" height="750" loading="lazy" decoding="async" /></span>}
                   </a>
                 ) : (
                   <div class="site">
@@ -238,6 +239,7 @@ const contact = [
               </li>
             ))}
           </ul>
+          <div class="peek" aria-hidden="true"><img alt="" /><video muted loop playsinline preload="none"></video></div>
           <button type="button" class="more-rows" hidden>
             <span class="more-label"></span>
             <svg class="more-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 5.5 7 9l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>

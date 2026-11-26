@@ -3,7 +3,7 @@
  */
 import { getCollection } from "astro:content";
 import { isPendingUrl, type Domain } from "@/data/lab-precision";
-import { currentProjects, selectedWorkOrder, type WorkStatus } from "@/data/projects";
+import { currentProjects, selectedWorkOrder, workMedia, type WorkStatus } from "@/data/projects";
 
 export type WorkLocale = "en" | "fr";
 
@@ -37,6 +37,9 @@ export interface WorkRow {
   what: string;
   /** True for `currentProjects`; they lead the default "Selected" order. */
   current: boolean;
+  /** Capture of the product (`/media/work/<slug>.webp`), and a short scroll video when there is one. */
+  shot?: string;
+  video?: string;
 }
 
 /** Current projects first, then older MDX proofs by date. A proof whose slug is a current project is skipped. */
@@ -78,7 +81,11 @@ export async function getWorkRows(locale: WorkLocale = "en"): Promise<WorkRow[]>
     .sort((a, b) => b.date.localeCompare(a.date));
 
   const rank = new Map(selectedWorkOrder.map((slug, i) => [slug, i]));
-  const all = [...current, ...older];
+  const all = [...current, ...older].map((r) => {
+    const media = workMedia[r.slug];
+    if (!media) return r;
+    return { ...r, shot: `/media/work/${r.slug}.webp`, video: media === "video" ? `/media/work/${r.slug}.mp4` : undefined };
+  });
   all.sort((a, b) => {
     const ra = rank.get(a.slug) ?? 999;
     const rb = rank.get(b.slug) ?? 999;
