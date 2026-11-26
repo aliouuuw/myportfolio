@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/go/dakar-cafe-express",
+      "destination": "https://dev.dakarcafeexpress.com",
+      "permanent": false
+    }
+  ]
+}

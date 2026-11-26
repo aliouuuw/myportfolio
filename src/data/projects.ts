@@ -62,7 +62,8 @@ export const currentProjects: CurrentProject[] = [
   {
     slug: "dakar-cafe-express",
     name: "Dakar Café Express",
-    url: "https://dakarcafeexpress.com",
+    // Prod is in maintenance. This path redirects to the dev site (see vercel.json).
+    url: "/go/dakar-cafe-express",
     host: "dakarcafeexpress.com",
     status: "live",
     domain: "Operations",
