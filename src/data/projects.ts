@@ -67,8 +67,8 @@ export const currentProjects: CurrentProject[] = [
     status: "live",
     domain: "Operations",
     date: "2025-07",
-    what: "Nespresso capsules, machines, and beans. Two-hour delivery in Dakar.",
-    whatFr: "Capsules Nespresso, machines et grains. Livraison en 2 h à Dakar.",
+    what: "Nespresso capsules, machines, and beans for homes and offices. Two-hour delivery in Dakar.",
+    whatFr: "Capsules Nespresso, machines et grains pour particuliers et bureaux. Livraison en 2 h à Dakar.",
   },
   {
     slug: "sama-naffa",
