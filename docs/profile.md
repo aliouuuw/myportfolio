@@ -64,7 +64,7 @@ Senegalese SGI in the UEMOA zone. No engineering team — I own the full stack a
 
 ## Recent professional work
 
-### ERGOBIT — software engineer (2024 → Q1 2026)
+### ERGOBIT — software engineer (Jun 2024 → May 2026; full-time until Everest, Jul 2025)
 
 Odoo integrator in Dakar. Two tracks:
 
@@ -76,7 +76,7 @@ Odoo integrator in Dakar. Two tracks:
 **Proof:** `/#engagement-odoo-testing-toolkit` (Engagement Console).  
 **Publication gate:** ERGOBIT conversation on solo vs co-brand publish path and public GitHub URL.
 
-### BankingBook Analytics — contract engineer (2024 → 2025)
+### BankingBook Analytics — contract engineer (Feb → Sep 2024)
 
 Open-banking API layer for cloud-native ALM in UEMOA; bilingual product surfaces; web and corporate mail migration to [bbafintech.com](https://bbafintech.com). Contract engineering — APIs and domain cutover, not a marketing-site project. (Git evidence on `bba-webapp` starts Feb 2024; confirm if engagement began in 2023.)
 
@@ -155,8 +155,8 @@ Journey-only (no console dossier): DAUST, ITech. COOP reports (Orange, ERGOBIT F
 
 **Education:**
 
-- B.Sc. Software Engineering — University of Ottawa
-- B.Sc. Computer Science — DAUST
+- DAUST: B.Sc. Computer Science (in progress, part-time)
+- University of Ottawa: Software Engineering studies, until 2024
 
 **Certifications:** Odoo 18 Functional · Meta Front-End Developer Professional · Datacamp Python Data Science
 

@@ -79,8 +79,8 @@ export const currentProjects: CurrentProject[] = [
     status: "live",
     domain: "Fintech",
     date: "2025-06",
-    what: "Savings app on web and Android, with KYC, deposits, and an admin. Built for Everest Finance.",
-    whatFr: "Application d'épargne web et Android, avec KYC, dépôts et back-office. Pour Everest Finance.",
+    what: "Savings app on web, iOS, and Android, with KYC, deposits, and an admin. Built for Everest Finance.",
+    whatFr: "Application d'épargne web, iOS et Android, avec KYC, dépôts et back-office. Pour Everest Finance.",
   },
   {
     slug: "sunu-justice",
